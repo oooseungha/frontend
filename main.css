@@ -1,0 +1,111 @@
+body {
+  background-image: url(../images/background.jpg);
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+/* ---- section_01 ---- */
+.section_01 {
+  width: 100%; height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.main_animation p {
+  font-size: 300px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: bold;
+  color: #9BDBF5;
+}
+.spin {
+  display: inline-block;
+  animation: rotate 4s linear infinite;
+  transform-origin: 50% 35%; /* Y축을 약간 내려서 시각적 중앙 맞춤 */
+}
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ---- section_02 ---- */
+.section_02 {
+  width: 100%; height: 100vh;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.title_wrap {
+  margin-right: 50px;
+}
+.title_symbol {
+  font-size: 128px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: bold;
+  color: #9BDBF5;
+  float: left;
+  margin: 50px 50px 0 0;
+}
+.main_title {
+  font-family: "Rubik Bubbles", system-ui;
+  color: #F3F1E1;
+  -webkit-text-stroke: 1px #333;
+  font-size: 96px;
+  letter-spacing: -3px;
+  display: flex; 
+}
+.title_f {color: #CADAA3;}
+.title_e {color: #FFCBB5;}
+.title_o {color: #EBD0D6;}
+.title_l {color: #C7EFFF;}
+
+.portfolio_index p {
+  font-family: "Rubik Spray Paint", system-ui;
+  color: #F3F1E1;
+  font-size: 40px;
+}
+
+
+
+/* ---- section_03 ---- */
+.section_03 {
+  width: 100%; height: 100vh;
+  background-color: #CADAA3;
+}
+.section_title {
+  font-family: "Rubik Bubbles", system-ui;
+  font-size: 48px;
+  color: #F3F1E1;
+  -webkit-text-stroke: 0.5px #333;
+  letter-spacing: -3px;
+  text-align: center;
+  line-height: 100px;
+  padding-top: 30px;
+}
+.profile_image {
+  width: 490px;
+  margin: 0 auto;
+}
+.introduction {
+  width: 720px; height: 225px;
+  background-color: #F3F1E1;
+  border-radius: 50px;
+  margin: 0 auto;
+}
+.introduction span {
+  font-size: 20px;
+}
+.introduction .introduction_title {
+  font-size: 48px;
+}
+.font_bold {
+  font-weight: bold;
+}

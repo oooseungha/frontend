@@ -1,30 +1,49 @@
+/* ---- command ---- */
 body {
   background-image: url(../images/background.jpg);
-  background-size: cover; 
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
+.section_title {
+  font-family: "Rubik Bubbles", system-ui;
+  font-size: 48px;
+  color: #F3F1E1;
+  -webkit-text-stroke: 0.5px #333;
+  letter-spacing: -3px;
+  text-align: center;
+  line-height: 100px;
+  padding-top: 30px;
+}
 
-/* ---- section_01 ---- */
-.section_01 {
-  width: 100%; height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.main_animation p {
-  font-size: 300px;
-  font-family: "Montserrat", sans-serif;
+.font_bold {
   font-weight: bold;
-  color: #9BDBF5;
+  margin-right: -3px;
 }
-.spin {
-  display: inline-block;
-  animation: rotate 4s linear infinite;
-  transform-origin: 50% 35%; /* Y축을 약간 내려서 시각적 중앙 맞춤 */
+
+.background_balloon {
+  width: 1390px;
+  height: 792px;
+  margin: 70px auto;
+  background-image: url(../images/background_balloon.png);
 }
+
+button {
+  width: 220px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  color: #666;
+  font-family: "Noto Sans KR", sans-serif;
+  letter-spacing: -1px;
+  background-color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* ---- keyframes ---- */
 @keyframes rotate {
   from {
     transform: rotate(0deg);
@@ -33,20 +52,37 @@ body {
     transform: rotate(360deg);
   }
 }
-
+/* ---- section_01 ---- */
+.section_01 {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.section_01 .main_animation .spin {
+  font-size: 300px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: bold;
+  color: #9BDBF5;
+  display: inline-block;
+  animation: rotate 4s linear infinite;
+  transform-origin: 50% 35%;
+}
 
 /* ---- section_02 ---- */
 .section_02 {
-  width: 100%; height: 100vh;
+  width: 100%;
+  height: 100vh;
   background: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.title_wrap {
+.section_02 .title_wrap {
   margin-right: 50px;
 }
-.title_symbol {
+.section_02 .title_wrap .title_symbol {
   font-size: 128px;
   font-family: "Montserrat", sans-serif;
   font-weight: bold;
@@ -54,29 +90,356 @@ body {
   float: left;
   margin: 50px 50px 0 0;
 }
-.main_title {
+.section_02 .title_wrap .main_title {
   font-family: "Rubik Bubbles", system-ui;
   color: #F3F1E1;
   -webkit-text-stroke: 1px #333;
   font-size: 96px;
   letter-spacing: -3px;
-  display: flex; 
+  display: flex;
 }
-.title_f {color: #CADAA3;}
-.title_e {color: #FFCBB5;}
-.title_o {color: #EBD0D6;}
-.title_l {color: #C7EFFF;}
-
-.portfolio_index p {
+.section_02 .title_wrap .title_f {
+  color: #CADAA3;
+}
+.section_02 .title_wrap .title_e {
+  color: #FFCBB5;
+}
+.section_02 .title_wrap .title_o {
+  color: #EBD0D6;
+}
+.section_02 .title_wrap .title_l {
+  color: #C7EFFF;
+}
+.section_02 .portfolio_index p {
   font-family: "Rubik Spray Paint", system-ui;
   color: #F3F1E1;
   font-size: 40px;
 }
 
-
-
 /* ---- section_03 ---- */
 .section_03 {
-  width: 100%; height: 100vh;
+  width: 100%;
+  height: 100vh;
   background-color: #CADAA3;
 }
+.section_03 .profile_image {
+  width: 490px;
+  height: 475px;
+  background-color: #333;
+  margin: 20px auto 40px auto;
+}
+.section_03 .introduction {
+  width: 720px;
+  height: 170px;
+  background-color: #F3F1E1;
+  border-radius: 50px;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 40px;
+}
+.section_03 .introduction .introduction_title span {
+  font-size: 32px;
+}
+.section_03 .introduction span {
+  font-size: 20px;
+}
+
+/* ---- section_04 ---- */
+.section_04 {
+  width: 100%;
+  height: 100vh;
+  background-color: #C1D09C;
+}
+.section_04 .profile_wrap {
+  width: 1180px;
+  height: 670px;
+  margin: 0 auto;
+  background-color: #F3F1E1;
+  border-radius: 50px;
+  display: flex;
+}
+.section_04 .profile_wrap p {
+  line-height: 30px;
+  color: #333;
+}
+.section_04 .profile_wrap .profile_index {
+  font-family: "Rubik", sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+}
+.section_04 .profile_wrap .profile_01, .section_04 .profile_wrap .profile_02 {
+  margin-bottom: 20px;
+}
+.section_04 .profile_wrap .profile_01 .profile_index {
+  color: #FF7979;
+}
+.section_04 .profile_wrap .profile_02 .profile_index {
+  color: #FF8653;
+}
+.section_04 .profile_wrap .profile_03 .profile_index {
+  color: #53BED0;
+}
+.section_04 .profile_wrap .profile_04 .profile_index {
+  color: #7CBF00;
+  margin-bottom: 60px;
+}
+.section_04 .profile_wrap .profile_left_box {
+  margin: 90px 170px 0 125px;
+}
+.section_04 .profile_wrap .profile_right_box {
+  margin: 90px 125px 0 0;
+}
+.section_04 .profile_wrap .profile_right_box .skill_row {
+  width: 460px;
+  display: flex;
+  justify-content: space-between;
+  justify-items: center;
+  margin-bottom: 30px;
+}
+.section_04 .profile_wrap .profile_right_box .skill_row .skill_box {
+  text-align: center;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.section_04 .profile_wrap .profile_right_box .skill_row .skill_box .skill_img {
+  width: 50px;
+  margin-bottom: 10px;
+  position: absolute;
+  top: 0;
+}
+.section_04 .profile_wrap .profile_right_box .skill_row .skill_box .figma {
+  width: 38px;
+}
+.section_04 .profile_wrap .profile_right_box .skill_row .skill_box p {
+  font-weight: bold;
+  color: #666;
+  line-height: 20px;
+  position: absolute;
+  bottom: 0;
+  overflow-wrap: break-word;
+}
+
+/* ---- section_05 ---- */
+.section_05 {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.section_05 .section_title {
+  line-height: normal;
+  position: absolute;
+  margin-top: 30px;
+  -webkit-text-stroke: 0.7px #333;
+}
+.section_05 .background_balloon ul {
+  width: 800px;
+  margin: 100px auto 0 auto;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+.section_05 .background_balloon ul li {
+  width: 160px;
+  letter-spacing: normal;
+}
+.section_05 .background_balloon ul li .project_num {
+  margin: 0 auto;
+  font-family: "Rubik Bubbles", system-ui;
+  font-size: 16px;
+  color: #C3BD90;
+  border-bottom: 3px solid #E6DC86;
+  text-align: center;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+.section_05 .background_balloon ul li .project_title {
+  font-family: "Rubik Bubbles", system-ui;
+  font-size: 18px;
+  color: #CADAA3;
+  -webkit-text-stroke: 0.5px #333;
+  text-align: center;
+}
+.section_05 .background_balloon .project {
+  width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+}
+.section_05 .background_balloon .project .project_mockup {
+  width: 200px;
+  padding-bottom: 30px;
+}
+.section_05 .background_balloon .project p {
+  margin-bottom: 10px;
+}
+.section_05 .background_balloon .project .project_index {
+  font-family: "Rubik Bubbles", system-ui;
+  font-size: 18px;
+  color: #666;
+  letter-spacing: normal;
+}
+.section_05 .background_balloon .project .project_name {
+  font-family: "Rubik", sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  color: #8FBEE5;
+}
+.section_05 .background_balloon .project .project_concept {
+  font-weight: bold;
+  font-size: 20px;
+  color: #666;
+}
+.section_05 .background_balloon .project .project_info {
+  font-weight: bold;
+  color: #666;
+}
+.section_05 .background_balloon button {
+  margin-top: 40px;
+}
+
+/* ---- modal ---- */
+.modal {
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+}
+.modal .modal_wrap {
+  width: 940px;
+  height: 810px;
+  background-color: #F3F1E1;
+  border-radius: 50px;
+  overflow: hidden;
+}
+.modal .modal_wrap .modal_title {
+  width: 700px;
+  margin: 70px auto 20px auto;
+}
+.modal .modal_wrap .modal_title .modal_title_num {
+  font-family: "Rubik Bubbles", system-ui;
+  font-size: 14px;
+  color: #666;
+  letter-spacing: normal;
+}
+.modal .modal_wrap .modal_title .modal_title_info {
+  font-size: 14px;
+  color: #999;
+}
+.modal .modal_wrap .modal_title .modal_project_title {
+  font-family: "Rubik", sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  color: #8FBEE5;
+  border-bottom: 3px solid #E6DC86;
+}
+.modal .modal_wrap .modal_left_box {
+  width: 460px;
+  float: left;
+  margin-left: 120px;
+}
+.modal .modal_wrap .modal_left_box .modal_text {
+  margin-bottom: 20px;
+}
+.modal .modal_wrap .modal_left_box .modal_text p {
+  font-size: 20px;
+  color: #333;
+  font-weight: bold;
+}
+.modal .modal_wrap .modal_left_box .modal_text span {
+  font-size: 14px;
+  color: #666;
+}
+.modal .modal_wrap .modal_left_box .icon_box {
+  display: flex;
+  gap: 15px;
+  margin: 10px 0;
+}
+.modal .modal_wrap .modal_left_box .icon_box .modal_icon {
+  width: auto;
+  height: 45px;
+}
+.modal .modal_wrap .modal_left_box .icon_box .modal_icon img {
+  width: auto;
+  height: 100%;
+}
+.modal .modal_wrap .modal_right_box {
+  width: 220px;
+  float: right;
+  margin-right: 120px;
+}
+.modal .modal_wrap .modal_right_box .project_img {
+  margin-bottom: 10px;
+}
+.modal .modal_wrap .modal_right_box .last_img {
+  margin-bottom: 20px;
+}
+.modal .modal_wrap .modal_right_box button {
+  margin-bottom: 20px;
+}
+.modal .modal_wrap .modal_right_box button:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- section_06 ---- */
+.section_06 {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.section_06 .contact_title {
+  width: 800px;
+  margin: 0 auto 60px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.section_06 .contact_title p {
+  font-family: "Rubik Bubbles", system-ui;
+  font-size: 128px;
+  -webkit-text-stroke: 1px #333;
+  color: #F3F1E1;
+}
+.section_06 .contact_title div {
+  width: 100px;
+}
+.section_06 .contact_info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.section_06 .contact_info div {
+  width: 850px;
+  height: 80px;
+  background-color: #E9E5C3;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.section_06 .contact_info div .info_title {
+  width: 360px;
+  font-family: "Rubik", sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  color: #7CBF00;
+  text-align: center;
+}/*# sourceMappingURL=main.css.map */
