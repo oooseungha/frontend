@@ -14,10 +14,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
   <!-- gsap -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+
+  <!-- swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+  <!-- users -->
+  <script src="./js/main.js"></script>
 
 
 </head>
@@ -165,7 +178,7 @@
       <div class="section_title"><p>2 / PROJECT</p></div>
       <div class="background_balloon">
         <ul class="project_gnb">
-          <li>
+          <li class="active">
             <p class="project_num">project 1</p>
             <p class="project_title">CAZE</p>
           </li>
@@ -191,85 +204,346 @@
           </li>
         </ul>
 
-        <div class="project project_01">
-          <div class="project_mockup"><img src="./images/project_caze.png" alt="CAZE"></div>
-          <p class="project_index">project 1</p>
-          <p class="project_name">CAZE</p>
-          <p class="project_concept">#감성적인 #귀여운 #포근한</p>
-          <p class="project_info">HTML, CSS, JavaScript, jQuery 기반의 자사 웹사이트 구현</p>
-          <button>자세히 보기</button>
+
+        <div class="swiper mySwiper1">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide project project_01">
+              <div class="project_mockup"><img src="./images/project_caze.png" alt="CAZE"></div>
+              <p class="project_index">project 1</p>
+              <p class="project_name">CAZE</p>
+              <p class="project_concept">#감성적인 #귀여운 #포근한</p>
+              <p class="project_info">HTML, CSS, JavaScript, jQuery 기반의 자사 웹사이트 구현</p>
+              <button class="modal_btn">자세히 보기</button>
+            </div>
+            <div class="swiper-slide project project_02">
+              <div class="project_mockup"><img src="./images/project_loginjoin.png" alt="CAZE login join system"></div>
+              <p class="project_index">project 2</p>
+              <p class="project_name">CAZE LOGIN / JOIN SYSTEM</p>
+              <p class="project_concept">#심플한 #감성적인</p>
+              <p class="project_info">HTML, CSS, JavaScript, jQuery 기반 로그인, 회원가입 시스템 구현</p>
+              <button class="modal_btn">자세히 보기</button>
+            </div>
+            <div class="swiper-slide project project_03">
+              <div class="project_mockup"><img src="./images/project_responsive.png" alt="responsive site"></div>
+              <p class="project_index">project 3</p>
+              <p class="project_name">RESPONSIVE WEB | 영화의 전당</p>
+              <p class="project_concept">#세련된 #열정적인 #다이나믹한</p>
+              <p class="project_info">Media Query 활용 디바이스별로 대응하는 반응형 웹</p>
+              <button class="modal_btn">자세히 보기</button>
+            </div>
+            <div class="swiper-slide project project_04">
+              <div class="project_mockup"><img src="./images/project_benope.png" alt="benope react app"></div>
+              <p class="project_index">project 4</p>
+              <p class="project_name">BENOPE REACT APP</p>
+              <p class="project_concept">#심플한 #직관적인 #빠른 #간편한 #건강한 #활기찬</p>
+              <p class="project_info">편의성, 반응성, 재사용성, 유지보수 효율 강화를 위해 기존 웹 React App으로 재구성</p>
+              <button class="modal_btn">자세히 보기</button>
+            </div>
+            <div class="swiper-slide project project_05">
+              <div class="project_mockup"><img src="./images/project_kiosk.png" alt="auntieannes kiosk"></div>
+              <p class="project_index">project 5</p>
+              <p class="project_name">AUNTIE ANNE’S KIOSK</p>
+              <p class="project_concept">#심플한 #간편한 #트렌디한</p>
+              <p class="project_info">수정 예정</p>
+              <button class="modal_btn">자세히 보기</button>
+            </div>
+          </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
         </div>
-      </div>
+      </div><!--background_balloon-->
 
       <div class="modal">
         <div class="modal_wrap">
           <div class="modal_x_btn"></div>
 
-          <div class="modal_title">
-            <span class="modal_title_num">project 1</span>
-            <span class="modal_title_info">HTML, CSS, JavaScript, jQuery 기반의 자사 웹사이트 구현</span>
-            <p class="modal_project_title">CAZE</p>
+          <div class="swiper mySwiper2">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide project_01_text">
+                <div class="modal_title">
+                  <span class="modal_title_num">project 1</span>
+                  <span class="modal_title_info">HTML, CSS, JavaScript, jQuery 기반의 자사 웹사이트 구현</span>
+                  <p class="modal_project_title">CAZE</p>
+                </div>
+                <div class="modal_left_box">
+                  <div class="modal_text">
+                    <p>역할 분담</p>
+                    <span>기획, 디자인, 프론트엔드·퍼블리싱 전 과정 단독 진행</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>개발환경 & 도구</p>
+                    <span>Windows 10  |   VS Code  |  Figma  |  Chrome DevTools</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 스택</p>
+                    <div class="icon_box">
+                      <div class="modal_icon"><img src="./images/skill_html3.png" alt="HTML3"></div>
+                      <div class="modal_icon"><img src="./images/skill_css5.png" alt="CSS5"></div>
+                      <div class="modal_icon"><img src="./images/skill_javascript.png" alt="JavaScript"></div>
+                      <div class="modal_icon"><img src="./images/skill_jquery.png" alt="jQuery"></div>
+                    </div>
+                    <span>HTML3  |  CSS5  |  JavaScript  |  jQuery</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 구현 포인트</p>
+                    <span>아이디어 스케치와 Figma를 통한 시안 기반을 토대로 일관된 UI 구현</span>
+                    <br>
+                    <span>JavaScript를 활용한 다중 조건 필터링과 정렬 기능으로 사용자의 편리성 제고</span>
+                    <br>
+                    <span>모달창 활용한 디테일 페이지 내 리뷰, Q&A 작성 구현</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>에피소드</p>
+                    <span>첫 프로젝트라 HTML 구조 설계에 어려움이 있었습니다.</span>
+                    <br>
+                    <span>처음에는 div, section, header 태그 구분과 전체 구조화가 혼란스러웠지만,</span>
+                    <br>
+                    <span>피드백을 받고 반복 수정하며 이해도를 높였습니다.</span>
+                    <br>
+                    <span>하루 종일 트랜지션 애니메이션을 연습해 원하는 효과도 완성할 수 있었습니다.</span>
+                    <br>
+                    <span>이 과정을 통해 기초부터 차근차근 배우는 중요성을 깨달았습니다.</span>
+                  </div>
+                </div>
+                <div class="modal_right_box">
+                  <div class="project_img"><img src="./images/project_01_img1.png" alt="caze_project_image01"></div>
+                  <div class="project_img last_img"><img src="./images/project_01_img2.png" alt="caze_project_image01"></div>
+                  <button>기획서</button>
+                  <button>Figma</button>
+                  <button>GitHub</button>
+                  <button>웹사이트 보러 가기</button>
+                  <button>모바일 사이트 보러 가기</button>
+                </div>
+              </div><!--project_01_text-->
+              <div class="swiper-slide project_02_text">
+                <div class="modal_title">
+                  <span class="modal_title_num">project 2</span>
+                  <span class="modal_title_info">HTML, CSS, JavaScript, jQuery 기반 로그인, 회원가입 시스템 구현</span>
+                  <p class="modal_project_title">CAZE LOGIN / JOIN SYSTEM</p>
+                </div>
+                <div class="modal_left_box">
+                  <div class="modal_text">
+                    <p>역할 분담</p>
+                    <span>기획, 디자인, 프론트엔드·퍼블리싱 전 과정 단독 진행</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>개발환경 & 도구</p>
+                    <span>Windows 10  |   VS Code  |  Figma  |  Chrome DevTools</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 스택</p>
+                    <div class="icon_box">
+                      <div class="modal_icon"><img src="./images/skill_html3.png" alt="HTML3"></div>
+                      <div class="modal_icon"><img src="./images/skill_css5.png" alt="CSS5"></div>
+                      <div class="modal_icon"><img src="./images/skill_javascript.png" alt="JavaScript"></div>
+                      <div class="modal_icon"><img src="./images/skill_jquery.png" alt="jQuery"></div>
+                    </div>
+                    <span>HTML3  |  CSS5  |  JavaScript  |  jQuery</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 구현 포인트</p>
+                    <span>JavaScript와 jQuery를 활용한 실시간 폼 검증 및 이벤트 처리</span>
+                    <br>
+                    <span>에러 메시지 및 성공 알림 등 UI 상태 변화 동적 처리</span>
+                    <br>
+                    <span>로컬스토리지를 활용한 아이디 저장 기능 및 사용자 데이터 관리</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>에피소드</p>
+                    <span>JavaScript와 jQuery에 적응하던 중 만난 이 프로젝트를 통해 큰 성장을 이루었습니다.</span>
+                    <br>
+                    <span>특히 직접 데이터를 짜서 구현하던 중 제대로 해보고 싶은 욕심이 생겼고,</span>
+                    <br>
+                    <span>로컬스토리지를 개별적으로 공부해 적용해 보기로 했습니다.</span>
+                    <br>
+                    <span>그 과정에서 많은 시행착오를 겪으며 많은 시간이 소요되었지만,</span>
+                    <br>
+                    <span>완성 후 느낀 뿌듯함은 말로 표현할 수 없을 정도였습니다.</span>
+                  </div>
+                </div>
+                <div class="modal_right_box">
+                  <div class="project_img"><img src="./images/project_02_img1.png" alt="login_join_project_image01"></div>
+                  <div class="project_img last_img"><img src="./images/project_02_img2.png" alt="login_join_project_image01"></div>
+                  <button>스토리보드</button>
+                  <button>Figma</button>
+                  <button>GitHub</button>
+                  <button>웹사이트 보러 가기</button>
+                </div>
+              </div><!--project_02_text-->
+
+              <div class="swiper-slide project_03_text">
+                <div class="modal_title">
+                  <span class="modal_title_num">project 3</span>
+                  <span class="modal_title_info">Media Query 활용 디바이스별로 대응하는 반응형 웹</span>
+                  <p class="modal_project_title">RESPONSIVE WEB | 영화의 전당</p>
+                </div>
+                <div class="modal_left_box">
+                  <div class="modal_text">
+                    <p>역할 분담</p>
+                    <span>기획/디자인 팀원 전원 참여</span>
+                    <br>
+                    <span>프론트엔드·퍼블리싱 과정 단독 진행</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>개발환경 & 도구</p>
+                    <span>Windows 10  |   VS Code  |  Figma  |  Chrome DevTools</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 스택</p>
+                    <div class="icon_box">
+                      <div class="modal_icon"><img src="./images/skill_html3.png" alt="HTML3"></div>
+                      <div class="modal_icon"><img src="./images/skill_css5.png" alt="CSS5"></div>
+                      <div class="modal_icon"><img src="./images/skill_javascript.png" alt="JavaScript"></div>
+                      <div class="modal_icon"><img src="./images/skill_jquery.png" alt="jQuery"></div>
+                    </div>
+                    <span>HTML3  |  CSS5  |  JavaScript  |  jQuery</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 구현 포인트</p>
+                    <span>Media Query를 활용한 기기별 최적화</span>
+                    <br>
+                    <span>Flexbox/Grid를 통한 유연한 레이아웃 구성</span>
+                    <br>
+                    <span>모바일 전용 UI 요소(햄버거 메뉴) 구현 및 이미지 최적화</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>에피소드</p>
+                    <span>처음 반응형 프로젝트에서 기기별 미디어쿼리 작성 시 하나의 스타일이 꼬이면</span>
+                    <br>
+                    <span>다른 화면까지 영향을 미쳐 수정이 어려웠습니다. 이후 PC→작은 기기 순으로 구조를 잡고, </span>
+                    <br>
+                    <span>작은 기기→큰 기기 순으로 스타일시트를 작성해 안정적으로 구현할 수 있었습니다.</span>
+                    <br>
+                    <span>이를 통해 반응형 설계 요령을 익혀 더 효율적으로 프로젝트를 진행할 자신이 생겼습니다.</span>
+                  </div>
+                </div>
+                <div class="modal_right_box">
+                  <div class="project_img"><img src="./images/project_03_img1.png" alt="responsive_project_image01"></div>
+                  <div class="project_img last_img"><img src="./images/project_03_img2.png" alt="responsive_project_image01"></div>
+                  <button>기획서</button>
+                  <button>Figma</button>
+                  <button>GitHub</button>
+                  <button>반응형 사이트 보러 가기</button>
+                </div>
+              </div><!--project_03_text-->
+
+              <div class="swiper-slide project_04_text">
+                <div class="modal_title">
+                  <span class="modal_title_num">project 4</span>
+                  <span class="modal_title_info">편의성, 반응성, 재사용성, 유지보수 효율 강화를 위해 기존 웹 React App으로 재구성</span>
+                  <p class="modal_project_title">BENOPE REACT APP</p>
+                </div>
+                <div class="modal_left_box">
+                  <div class="modal_text">
+                    <p>역할 분담</p>
+                    <span>기획, 디자인, 프론트엔드·퍼블리싱 전 과정 단독 진행</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>개발환경 & 도구</p>
+                    <span>Windows 10  |   VS Code  |  Figma  |  GitHub  |  Chrome DevTools</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 스택</p>
+                    <div class="icon_box">
+                      <div class="modal_icon"><img src="./images/skill_react.png" alt="React"></div>
+                      <div class="modal_icon"><img src="./images/skill_reactbootstrap.png" alt="React-Bootstrap"></div>
+                      <div class="modal_icon"><img src="./images/skill_styledcomponents.png" alt="Styled-Components"></div>
+                    </div>
+                    <span>React  |  React Bootstrap  |  Styled-Components</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 구현 포인트</p>
+                    <span>React Router를 활용한 라우팅 설계</span>
+                    <br>
+                    <span>useState, useEffect 훅을 활용한 데이터 및 상태 관리</span>
+                    <br>
+                    <span>Styled Components 기반 React App 스타일 구현</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>에피소드</p>
+                    <span>처음에는 라우터 구조와 컴포넌트 재사용 패턴이 익숙하지 않아 어려움이 있었지만,</span>
+                    <br>
+                    <span>처음에는 div, section, header 태그 구분과 전체 구조화가 혼란스러웠지만,</span>
+                    <br>
+                    <span>props 전달 방식과 state 관리 흐름을 이해하면서 구조를 개선했고,</span>
+                    <br>
+                    <span>특히 라우터 중첩과 동적 라우팅을 적용하며 React의 장점을 체감했습니다.</span>
+                    <br>
+                    <span>결과적으로 유지보수가 훨씬 편해졌고, SPA의 빠른 반응성을 구현할 수 있었습니다.</span>
+                  </div>
+                </div>
+                <div class="modal_right_box">
+                  <div class="project_img last_img"><img src="./images/project_04_img1.png" alt="react_project_image01"></div>
+                  <button>기획서</button>
+                  <button>Figma</button>
+                  <button>GitHub</button>
+                  <button>웹사이트 보러 가기</button>
+                </div>
+              </div><!--project_04_text-->
+
+              <div class="swiper-slide project_05_text">
+                <div class="modal_title">
+                  <span class="modal_title_num">project 5</span>
+                  <span class="modal_title_info">수정 예정</span>
+                  <p class="modal_project_title">AUNTIE ANNE’S KIOSK</p>
+                </div>
+                <div class="modal_left_box">
+                  <div class="modal_text">
+                    <p>역할 분담</p>
+                    <span>기획, 디자인, 프론트엔드·퍼블리싱 전 과정 단독 진행</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>개발환경 & 도구</p>
+                    <span>Windows 10  |   VS Code  |  Figma  |  GitHub  |  Chrome DevTools</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 스택</p>
+                    <div class="icon_box">
+                      <div class="modal_icon"><img src="./images/skill_html3.png" alt="HTML3"></div>
+                      <div class="modal_icon"><img src="./images/skill_css5.png" alt="CSS5"></div>
+                      <div class="modal_icon"><img src="./images/skill_javascript.png" alt="JavaScript"></div>
+                      <div class="modal_icon"><img src="./images/skill_jquery.png" alt="jQuery"></div>
+                    </div>
+                    <span>HTML3  |  CSS5  |  JavaScript  |  jQuery</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>기술 구현 포인트</p>
+                    <span>아이디어 스케치와 Figma를 통한 시안 기반을 토대로 일관된 UI 구현</span>
+                    <br>
+                    <span>JavaScript를 활용한 다중 조건 필터링과 정렬 기능으로 사용자의 편리성 제고</span>
+                    <br>
+                    <span>모달창 활용한 디테일 페이지 내 리뷰, Q&A 작성 구현</span>
+                  </div>
+                  <div class="modal_text">
+                    <p>에피소드</p>
+                    <span>첫 프로젝트라 HTML 구조 설계에 어려움이 있었습니다.</span>
+                    <br>
+                    <span>처음에는 div, section, header 태그 구분과 전체 구조화가 혼란스러웠지만,</span>
+                    <br>
+                    <span>피드백을 받고 반복 수정하며 이해도를 높였습니다.</span>
+                    <br>
+                    <span>하루 종일 트랜지션 애니메이션을 연습해 원하는 효과도 완성할 수 있었습니다.</span>
+                    <br>
+                    <span>이 과정을 통해 기초부터 차근차근 배우는 중요성을 깨달았습니다.</span>
+                  </div>
+                </div>
+                <div class="modal_right_box">
+                  <div class="project_img"><img src="./images/project_01_img1.png" alt=""></div>
+                  <div class="project_img last_img"><img src="./images/project_01_img2.png" alt=""></div>
+                  <button>기획서</button>
+                  <button>Figma</button>
+                  <button>GitHub</button>
+                  <button>웹사이트 보러 가기</button>
+                  <button>모바일 사이트 보러 가기</button>
+                </div>
+              </div><!--project_05_text-->
+            </div>
           </div>
-
-          <div class="modal_left_box">
-            <div class="modal_text">
-              <p>역할 분담</p>
-              <span>기획, 디자인, 프론트엔드·퍼블리싱 전 과정 단독 진행</span>
-            </div>
-
-            <div class="modal_text">
-              <p>개발환경 & 도구</p>
-              <span>Windows 10  |   VS Code  |  Figma  |  Chrome DevTools</span>
-            </div>
-            
-            <div class="modal_text">
-              <p>기술 스택</p>
-              <div class="icon_box">
-                <div class="modal_icon"><img src="./images/skill_html3.png" alt="HTML3"></div>
-                <div class="modal_icon"><img src="./images/skill_css5.png" alt="CSS5"></div>
-                <div class="modal_icon"><img src="./images/skill_javascript.png" alt="JavaScript"></div>
-                <div class="modal_icon"><img src="./images/skill_jquery.png" alt="jQuery"></div>
-              </div>
-              <span>HTML3  |  CSS5  |  JavaScript  |  jQuery</span>
-            </div>
-
-            <div class="modal_text">
-              <p>기술 구현 포인트</p>
-              <span>아이디어 스케치와 Figma를 통한 시안 기반을 토대로 일관된 UI 구현</span>
-              <br>
-              <span>JavaScript를 활용한 다중 조건 필터링과 정렬 기능으로 사용자의 편리성 제고</span>
-              <br>
-              <span>모달창 활용한 디테일 페이지 내 리뷰, Q&A 작성 구현</span>
-            </div>
-
-            <div class="modal_text">
-              <p>에피소드</p>
-              <span>첫 프로젝트라 HTML 구조 설계에 어려움이 있었습니다.</span>
-              <br>
-              <span>처음에는 div, section, header 태그 구분과 전체 구조화가 혼란스러웠지만,</span>
-              <br>
-              <span>피드백을 받고 반복 수정하며 이해도를 높였습니다.</span>
-              <br>
-              <span>하루 종일 트랜지션 애니메이션을 연습해 원하는 효과도 완성할 수 있었습니다.</span>
-              <br>
-              <span>이 과정을 통해 기초부터 차근차근 배우는 중요성을 깨달았습니다.</span>
-            </div>
-          </div>
-
-          <div class="modal_right_box">
-            <div class="project_img"><img src="./images/project_01_img1.png" alt=""></div>
-            <div class="project_img last_img"><img src="./images/project_01_img2.png" alt=""></div>
-            <button>기획서</button>
-            <button>Figma</button>
-            <button>GitHub</button>
-            <button>웹사이트 보러 가기</button>
-            <button>모바일 사이트 보러 가기</button>
-          </div>
-        </div>
+        </div><!--modal_wrap-->
+        <div class="swiper-button swiper-button-next"><span>NEXT</span></div>
+        <div class="swiper-button swiper-button-prev"><span>PREV</span></div>
       </div><!--modal-->
     </section>
-
-
 
 
     <section class="section_06">

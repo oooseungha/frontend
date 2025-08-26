@@ -35,6 +35,7 @@ button {
   background-color: white;
   font-size: 16px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 /* ---- keyframes ---- */
@@ -101,6 +102,14 @@ button {
     font-family: "Rubik Spray Paint", system-ui;
     color: #F3F1E1;
     font-size: 40px;
+    border-bottom: 3px solid transparent;
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+  .portfolio_index p:hover {
+    color: #9BDBF5;
+    border-bottom: 3px solid #9BDBF5;
+    box-sizing: border-box;
   }
 }
 
@@ -241,27 +250,53 @@ button {
       li {
         width: 160px;
         letter-spacing: normal;
+        cursor: pointer;
         .project_num {
           margin: 0 auto;
           font-family: "Rubik Bubbles", system-ui;
           font-size: 16px;
           color: #C3BD90;
-          border-bottom: 3px solid #E6DC86;
           text-align: center;
           padding-bottom: 5px;
           margin-bottom: 10px;
+          border-bottom: 3px solid transparent;
         }
         .project_title {
           font-family: "Rubik Bubbles", system-ui;
           font-size: 18px;
-          color: #CADAA3;
+          color: #F3F1E1;
           -webkit-text-stroke: 0.5px #333;
           text-align: center;
+        }
+
+        &.active {
+          .project_num {
+            border-bottom: 3px solid #E6DC86;
+          }
+          .project_title {
+            color: #CADAA3;
+          }
+
         }
       }
     } // ---- project_gnb
 
-
+    .swiper-button-prev {
+      font-weight: 900;
+      color: #ccc;
+      left: 300px;
+      &:hover {
+        color: #333;
+      }
+    }
+    .swiper-button-next {
+      font-weight: 900;
+      color: #ccc;
+      right: 300px;
+      &:hover {
+        color: #333;
+      }
+    }
     .project {
       width: 700px;
       margin: 0 auto;
@@ -269,9 +304,8 @@ button {
       flex-direction: column;
       align-items: center;
       padding-top: 40px;
-
       .project_mockup {
-        width: 200px;
+        width: 220px;
         padding-bottom: 30px;
       }
       p {
@@ -299,6 +333,14 @@ button {
         color: #666;
       }
     }
+    .project_02 {.project_name {color: #EA6985;}}
+    .project_03 {.project_name {color: #C897C4;}}
+    .project_04 {.project_name {color: #FF8653;}}
+    .project_05 {
+      .project_mockup {width: 110px;}
+      .project_name {color: #FFA12D;}
+    }
+
     button {
       margin-top: 40px;
     }
@@ -316,15 +358,56 @@ button {
   align-items: center;
   position: absolute;
   top: 0; left: 0;
-
-  // ★★★★★★★★★★
   display: none;
+  z-index: 999;
+  .swiper-button {
+    font-family: "Rubik", sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    span {
+      margin-right: 10px;
+      letter-spacing: 0;
+    }
+  }
+  .swiper-button-prev {
+    color: #ccc;
+    left: 410px;
+    display: flex;
+    span {
+      float: right;
+      margin: 0 0 0 10px;
+    }
+    &:hover {
+    color: #333;
+    }
+  }
+  .swiper-button-prev span {
+    order: 2;
+  }
+  .swiper-button-next {
+    color: #ccc;
+    right: 410px;
+    &:hover {
+    color: #333;
+    }
+  }
+
+
 
   .modal_wrap {
     width: 940px; height: 810px;
     background-color: #F3F1E1;
     border-radius: 50px;
     overflow: hidden;
+    position: relative;
+    .modal_x_btn {
+      width: 30px; height: 30px;
+      background-image: url(../images/x_btn.png);
+      position: absolute;
+      top: 40px; right: 40px;
+      cursor: pointer;
+      z-index: 99999;
+    }
     .modal_title {
       width: 700px;
       margin: 70px auto 20px auto;
@@ -345,7 +428,13 @@ button {
         color: #8FBEE5;
         border-bottom: 3px solid #E6DC86;
       }
-    } // ---- modal_title
+    } 
+    .project_02_text {.modal_project_title {color: #EA6985;}}
+    .project_03_text {.modal_project_title {color: #C897C4;}}
+    .project_04_text {.modal_project_title {color: #FF8653;}}
+    .project_05_text {.modal_project_title {color: #FFA12D;}}
+
+    // ---- modal_title
 
     .modal_left_box {
       width: 460px;
@@ -424,7 +513,6 @@ button {
       display: flex;
       align-items: center;
       margin-bottom: 20px;
-      span {}
       .info_title {
         width: 360px;
         font-family: "Rubik", sans-serif;

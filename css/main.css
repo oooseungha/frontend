@@ -41,6 +41,7 @@ button {
   background-color: white;
   font-size: 16px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 /* ---- keyframes ---- */
@@ -114,6 +115,14 @@ button {
   font-family: "Rubik Spray Paint", system-ui;
   color: #F3F1E1;
   font-size: 40px;
+  border-bottom: 3px solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.section_02 .portfolio_index p:hover {
+  color: #9BDBF5;
+  border-bottom: 3px solid #9BDBF5;
+  box-sizing: border-box;
 }
 
 /* ---- section_03 ---- */
@@ -249,23 +258,46 @@ button {
 .section_05 .background_balloon ul li {
   width: 160px;
   letter-spacing: normal;
+  cursor: pointer;
 }
 .section_05 .background_balloon ul li .project_num {
   margin: 0 auto;
   font-family: "Rubik Bubbles", system-ui;
   font-size: 16px;
   color: #C3BD90;
-  border-bottom: 3px solid #E6DC86;
   text-align: center;
   padding-bottom: 5px;
   margin-bottom: 10px;
+  border-bottom: 3px solid transparent;
 }
 .section_05 .background_balloon ul li .project_title {
   font-family: "Rubik Bubbles", system-ui;
   font-size: 18px;
-  color: #CADAA3;
+  color: #F3F1E1;
   -webkit-text-stroke: 0.5px #333;
   text-align: center;
+}
+.section_05 .background_balloon ul li.active .project_num {
+  border-bottom: 3px solid #E6DC86;
+}
+.section_05 .background_balloon ul li.active .project_title {
+  color: #CADAA3;
+}
+.section_05 .background_balloon .swiper-button-prev {
+  font-weight: 900;
+  color: #ccc;
+  left: 300px;
+}
+.section_05 .background_balloon .swiper-button-prev:hover {
+  color: #333;
+}
+.section_05 .background_balloon .swiper-button-next {
+  font-weight: 900;
+  color: #ccc;
+  right: 300px;
+}
+.section_05 .background_balloon .swiper-button-next:hover {
+  color: #333;
 }
 .section_05 .background_balloon .project {
   width: 700px;
@@ -276,7 +308,7 @@ button {
   padding-top: 40px;
 }
 .section_05 .background_balloon .project .project_mockup {
-  width: 200px;
+  width: 220px;
   padding-bottom: 30px;
 }
 .section_05 .background_balloon .project p {
@@ -303,6 +335,21 @@ button {
   font-weight: bold;
   color: #666;
 }
+.section_05 .background_balloon .project_02 .project_name {
+  color: #EA6985;
+}
+.section_05 .background_balloon .project_03 .project_name {
+  color: #C897C4;
+}
+.section_05 .background_balloon .project_04 .project_name {
+  color: #FF8653;
+}
+.section_05 .background_balloon .project_05 .project_mockup {
+  width: 110px;
+}
+.section_05 .background_balloon .project_05 .project_name {
+  color: #FFA12D;
+}
 .section_05 .background_balloon button {
   margin-top: 40px;
 }
@@ -319,6 +366,38 @@ button {
   top: 0;
   left: 0;
   display: none;
+  z-index: 999;
+}
+.modal .swiper-button {
+  font-family: "Rubik", sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+}
+.modal .swiper-button span {
+  margin-right: 10px;
+  letter-spacing: 0;
+}
+.modal .swiper-button-prev {
+  color: #ccc;
+  left: 410px;
+  display: flex;
+}
+.modal .swiper-button-prev span {
+  float: right;
+  margin: 0 0 0 10px;
+}
+.modal .swiper-button-prev:hover {
+  color: #333;
+}
+.modal .swiper-button-prev span {
+  order: 2;
+}
+.modal .swiper-button-next {
+  color: #ccc;
+  right: 410px;
+}
+.modal .swiper-button-next:hover {
+  color: #333;
 }
 .modal .modal_wrap {
   width: 940px;
@@ -326,6 +405,17 @@ button {
   background-color: #F3F1E1;
   border-radius: 50px;
   overflow: hidden;
+  position: relative;
+}
+.modal .modal_wrap .modal_x_btn {
+  width: 30px;
+  height: 30px;
+  background-image: url(../images/x_btn.png);
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  cursor: pointer;
+  z-index: 99999;
 }
 .modal .modal_wrap .modal_title {
   width: 700px;
@@ -347,6 +437,18 @@ button {
   font-size: 36px;
   color: #8FBEE5;
   border-bottom: 3px solid #E6DC86;
+}
+.modal .modal_wrap .project_02_text .modal_project_title {
+  color: #EA6985;
+}
+.modal .modal_wrap .project_03_text .modal_project_title {
+  color: #C897C4;
+}
+.modal .modal_wrap .project_04_text .modal_project_title {
+  color: #FF8653;
+}
+.modal .modal_wrap .project_05_text .modal_project_title {
+  color: #FFA12D;
 }
 .modal .modal_wrap .modal_left_box {
   width: 460px;
