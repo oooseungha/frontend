@@ -7,7 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBtns = document.querySelectorAll('.modal_btn');
   const modalXBtn = document.querySelector('.modal_x_btn');
   const modalWrap = document.querySelector('.modal');
-
+  const modalContent = document.querySelectorAll('.project')
+  const modalSwiper = new Swiper(".mySwiper2", {
+    navigation: {
+      nextEl: ".modal .swiper-button-next",
+      prevEl: ".modal .swiper-button-prev",
+    },
+    loop: true,
+  });
 
   ScrollTrigger.create({
     trigger: ".background_wrap",
@@ -17,18 +24,17 @@ document.addEventListener('DOMContentLoaded', () => {
     duration: 0.1
   }); // scroll_event
 
-
-  modalBtns.forEach(modalBtn => {
-    modalBtn.addEventListener('click', modalOpen);
+  modalBtns.forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+      modalWrap.style.display = 'flex';
+      modalSwiper.update();
+      modalSwiper.slideTo(index);
+    });
   });
-  modalXBtn.addEventListener('click', modalClose);
 
-  function modalOpen() {
-    modalWrap.style.display = 'flex';
-  }
-  function modalClose() {
+  modalXBtn.addEventListener('click', () => {
     modalWrap.style.display = 'none';
-  } // modal_event
+  });
 
 
   let swiper1 = new Swiper(".mySwiper1", {
@@ -50,24 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
       swiper1.slideToLoop(index);
     })
   }); // index_swiper_event
-
-
-  let swiper2 = new Swiper(".mySwiper2", {
-    navigation: {
-      nextEl: ".modal .swiper-button-next",
-      prevEl: ".modal .swiper-button-prev",
-    },
-    loop: true,
-    on: {
-      slideChange: function() {
-        $('.project_gnb li').removeClass('active');
-        $('.project_gnb li').eq(this.realIndex).addClass('active');
-      },
-    },
-  }); // modal_swiper
-
-
-
 
 });
 

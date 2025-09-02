@@ -44,6 +44,44 @@ button {
   cursor: pointer;
 }
 
+button:hover {
+  background-color: #CADAA3;
+  color: #333;
+}
+
+.scroll_indicator {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 25px;
+  color: #F3F1E1;
+  font-family: "Rubik", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.scroll_indicator .scroll_arrow {
+  display: block;
+  margin: 0 auto 5px;
+  animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(8px);
+    opacity: 0.7;
+  }
+  60% {
+    transform: translateY(4px);
+    opacity: 0.85;
+  }
+}
 /* ---- keyframes ---- */
 @keyframes rotate {
   from {
@@ -117,12 +155,6 @@ button {
   font-size: 40px;
   border-bottom: 3px solid transparent;
   box-sizing: border-box;
-  cursor: pointer;
-}
-.section_02 .portfolio_index p:hover {
-  color: #9BDBF5;
-  border-bottom: 3px solid #9BDBF5;
-  box-sizing: border-box;
 }
 
 /* ---- section_03 ---- */
@@ -134,7 +166,6 @@ button {
 .section_03 .profile_image {
   width: 490px;
   height: 475px;
-  background-color: #333;
   margin: 20px auto 40px auto;
 }
 .section_03 .introduction {
@@ -248,19 +279,19 @@ button {
   margin-top: 30px;
   -webkit-text-stroke: 0.7px #333;
 }
-.section_05 .background_balloon ul {
+.section_05 .background_balloon .project_gnb {
   width: 800px;
   margin: 100px auto 0 auto;
   display: flex;
   gap: 40px;
   justify-content: center;
 }
-.section_05 .background_balloon ul li {
+.section_05 .background_balloon .project_gnb li {
   width: 160px;
   letter-spacing: normal;
   cursor: pointer;
 }
-.section_05 .background_balloon ul li .project_num {
+.section_05 .background_balloon .project_gnb li .project_num {
   margin: 0 auto;
   font-family: "Rubik Bubbles", system-ui;
   font-size: 16px;
@@ -270,17 +301,23 @@ button {
   margin-bottom: 10px;
   border-bottom: 3px solid transparent;
 }
-.section_05 .background_balloon ul li .project_title {
+.section_05 .background_balloon .project_gnb li .project_title {
   font-family: "Rubik Bubbles", system-ui;
   font-size: 18px;
   color: #F3F1E1;
   -webkit-text-stroke: 0.5px #333;
   text-align: center;
 }
-.section_05 .background_balloon ul li.active .project_num {
+.section_05 .background_balloon .project_gnb li:hover .project_num {
   border-bottom: 3px solid #E6DC86;
 }
-.section_05 .background_balloon ul li.active .project_title {
+.section_05 .background_balloon .project_gnb li:hover .project_title {
+  color: #CADAA3;
+}
+.section_05 .background_balloon .project_gnb li.active .project_num {
+  border-bottom: 3px solid #E6DC86;
+}
+.section_05 .background_balloon .project_gnb li.active .project_title {
   color: #CADAA3;
 }
 .section_05 .background_balloon .swiper-button-prev {
@@ -401,7 +438,7 @@ button {
 }
 .modal .modal_wrap {
   width: 940px;
-  height: 810px;
+  height: 750px;
   background-color: #F3F1E1;
   border-radius: 50px;
   overflow: hidden;
@@ -434,9 +471,10 @@ button {
 .modal .modal_wrap .modal_title .modal_project_title {
   font-family: "Rubik", sans-serif;
   font-weight: 900;
-  font-size: 36px;
+  font-size: 32px;
   color: #8FBEE5;
   border-bottom: 3px solid #E6DC86;
+  padding: 10px 0;
 }
 .modal .modal_wrap .project_02_text .modal_project_title {
   color: #EA6985;
@@ -450,27 +488,27 @@ button {
 .modal .modal_wrap .project_05_text .modal_project_title {
   color: #FFA12D;
 }
-.modal .modal_wrap .modal_left_box {
-  width: 460px;
-  float: left;
-  margin-left: 120px;
-}
-.modal .modal_wrap .modal_left_box .modal_text {
+.modal .modal_wrap .modal_text {
   margin-bottom: 20px;
 }
-.modal .modal_wrap .modal_left_box .modal_text p {
+.modal .modal_wrap .modal_text p {
   font-size: 20px;
   color: #333;
   font-weight: bold;
 }
-.modal .modal_wrap .modal_left_box .modal_text span {
+.modal .modal_wrap .modal_text span {
   font-size: 14px;
   color: #666;
+}
+.modal .modal_wrap .modal_left_box {
+  width: 340px;
+  float: left;
+  margin-left: 120px;
 }
 .modal .modal_wrap .modal_left_box .icon_box {
   display: flex;
   gap: 15px;
-  margin: 10px 0;
+  margin: 17px 0 10px 0;
 }
 .modal .modal_wrap .modal_left_box .icon_box .modal_icon {
   width: auto;
@@ -481,21 +519,42 @@ button {
   height: 100%;
 }
 .modal .modal_wrap .modal_right_box {
-  width: 220px;
+  width: 340px;
   float: right;
   margin-right: 120px;
 }
-.modal .modal_wrap .modal_right_box .project_img {
-  margin-bottom: 10px;
+.modal .modal_wrap .episode_box {
+  width: 700px;
+  margin: 0 auto;
+  display: flex;
 }
-.modal .modal_wrap .modal_right_box .last_img {
+.modal .modal_wrap .button_box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 30px 0;
+}
+.modal .modal_wrap .button_box button {
+  display: block;
+  margin: 0 20px 20px 0;
+}
+.modal .modal_wrap .button_box a {
+  display: block;
   margin-bottom: 20px;
 }
-.modal .modal_wrap .modal_right_box button {
-  margin-bottom: 20px;
-}
-.modal .modal_wrap .modal_right_box button:last-child {
+.modal .modal_wrap .button_box button:last-child, .modal .modal_wrap .button_box a:last-child {
   margin-bottom: 0;
+}
+
+.project_03_text .button_box,
+.project_04_text .button_box,
+.project_05_text .button_box {
+  justify-content: space-between;
+}
+.project_03_text .button_box button,
+.project_04_text .button_box button,
+.project_05_text .button_box button {
+  width: 330px;
 }
 
 /* ---- section_06 ---- */
